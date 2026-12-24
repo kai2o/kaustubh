@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { Mail, GraduationCap, MapPin } from "lucide-react";
 
 export function About() {
@@ -65,12 +66,16 @@ export function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-            className="hidden lg:block"
           >
-            <div className="aspect-video bg-slate-100 dark:bg-slate-900 rounded-xl border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-center">
-              <div className="text-slate-400 dark:text-slate-500 text-sm font-medium">
-                Photo placeholder
-              </div>
+            <div className="relative mx-auto aspect-[3/4] w-full max-w-sm lg:max-w-none overflow-hidden rounded-xl border border-slate-200/60 dark:border-slate-700/60 bg-slate-100 dark:bg-slate-900">
+              <Image
+                src="/photo.jpg"
+                alt="Kaustubh Borkar"
+                fill
+                className="object-cover"
+                sizes="(min-width: 1024px) 360px, 100vw"
+                priority
+              />
             </div>
           </motion.div>
         </div>
