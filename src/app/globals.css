@@ -24,7 +24,7 @@
   :root {
     --background: #ffffff;
     --foreground: #0f172a;
-    --navbar-height: 5rem;
+    --navbar-height: 4rem;
   }
 
   .dark {
@@ -39,7 +39,7 @@
   }
 
   section[id] {
-    scroll-margin-top: calc(var(--navbar-height) + 1rem);
+    scroll-margin-top: var(--navbar-height);
   }
 }
 

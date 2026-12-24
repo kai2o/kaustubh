@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bot, CalendarDays, Mail, MessageCircle, Send, X } from "lucide-react";
+import { SiFiverr } from "react-icons/si";
 import { profile } from "@/data/profile";
 
 type Sender = "bot" | "user";
@@ -269,6 +270,7 @@ export function Chatbot() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/70 px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-accent hover:text-accent dark:border-slate-700/70 dark:text-slate-300"
                   >
+                    <SiFiverr className="h-3.5 w-3.5" aria-hidden="true" />
                     Hire on Fiverr
                   </a>
                   <a
@@ -295,6 +297,7 @@ export function Chatbot() {
                       rel="noopener noreferrer"
                       className="inline-flex flex-1 items-center justify-center rounded-lg border border-slate-200/70 px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-accent hover:text-accent dark:border-slate-700/70 dark:text-slate-300"
                     >
+                      <SiFiverr className="h-3.5 w-3.5" aria-hidden="true" />
                       Or message on Fiverr
                     </a>
                     <button

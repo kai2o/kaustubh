@@ -9,7 +9,7 @@ export const profile = {
   links: {
     github: "https://github.com/kai2o",
     linkedin: "https://www.linkedin.com/in/kaustubh-borkar1/",
-    fiverr: "https://www.fiverr.com/s/K3kAx1E",
+    fiverr: "https://www.fiverr.com/kaustubhbork273",
   },
   skills: {
     Backend: ["Laravel", ".NET Core", "Node.js", "PostgreSQL", "Redis"],

@@ -6,7 +6,10 @@ import { Mail, GraduationCap, MapPin } from "lucide-react";
 
 export function About() {
   return (
-    <section id="about" className="relative flex min-h-[90vh] items-center py-20 sm:py-24">
+    <section
+      id="about"
+      className="relative flex min-h-[calc(100svh-var(--navbar-height))] items-center py-20 sm:py-24"
+    >
       <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <motion.div

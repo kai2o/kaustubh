@@ -1,10 +1,19 @@
 "use client";
 
+import type { ElementType } from "react";
 import { motion } from "framer-motion";
 import { Mail } from "lucide-react";
+import { SiFiverr, SiGithub } from "react-icons/si";
+import { FaLinkedinIn } from "react-icons/fa6";
 import { profile } from "@/data/profile";
 
-const contactItems = [
+const contactItems: {
+  icon: ElementType;
+  label: string;
+  value: string;
+  href: string;
+  external?: boolean;
+}[] = [
   {
     icon: Mail,
     label: "Email",
@@ -12,28 +21,34 @@ const contactItems = [
     href: `mailto:${profile.email}`,
   },
   {
-    icon: null,
+    icon: FaLinkedinIn,
     label: "LinkedIn",
     value: "kaustubh-borkar1",
     href: profile.links.linkedin,
+    external: true,
   },
   {
-    icon: null,
+    icon: SiGithub,
     label: "GitHub",
     value: "kai2o",
     href: profile.links.github,
+    external: true,
   },
   {
-    icon: null,
+    icon: SiFiverr,
     label: "Fiverr",
     value: "Hire me",
     href: profile.links.fiverr,
+    external: true,
   },
 ];
 
 export function Contact() {
   return (
-    <section id="contact" className="relative flex min-h-[80vh] items-center py-20 sm:py-24">
+    <section
+      id="contact"
+      className="relative flex min-h-[calc(100svh-var(--navbar-height))] items-center py-20 sm:py-24"
+    >
       <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -67,25 +82,22 @@ export function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.2 }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="min-w-0 rounded-xl border border-slate-200/60 dark:border-slate-700/60 bg-background p-6 hover:shadow-sm transition-all"
+              className="min-w-0 rounded-xl border border-slate-200/60 dark:border-slate-700/60 bg-background p-5 hover:shadow-sm transition-all"
             >
-              {item.icon ? (
-                <div className="rounded-lg p-2.5 bg-accent/10 text-accent w-fit" aria-hidden="true">
-                  <item.icon className="h-5 w-5" />
-                </div>
-              ) : (
-                <div className="rounded-lg p-2.5 bg-accent/10 text-accent w-fit font-bold text-sm" aria-hidden="true">
-                  {item.label.charAt(0)}
-                </div>
-              )}
+              <div
+                className="rounded-lg p-2.5 bg-accent/10 text-accent w-fit"
+                aria-hidden="true"
+              >
+                <item.icon className="h-5 w-5" />
+              </div>
               <p className="mt-4 text-sm font-medium text-foreground">
                 {item.label}
               </p>
               <a
                 href={item.href}
-                target={item.label === "Fiverr" ? "_blank" : undefined}
-                rel={item.label === "Fiverr" ? "noopener noreferrer" : undefined}
-                className="mt-1 block text-sm text-accent hover:underline transition-colors break-words"
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+                className="mt-1 block text-[13px] leading-5 text-accent hover:underline transition-colors break-words"
               >
                 {item.value}
               </a>

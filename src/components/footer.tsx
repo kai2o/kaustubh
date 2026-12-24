@@ -1,6 +1,8 @@
 "use client";
 
 import { Mail } from "lucide-react";
+import { SiFiverr, SiGithub } from "react-icons/si";
+import { FaLinkedinIn } from "react-icons/fa6";
 import { profile } from "@/data/profile";
 
 export function Footer() {
@@ -20,7 +22,7 @@ export function Footer() {
               className="rounded-lg p-2 text-slate-400 hover:text-accent transition-colors"
               aria-label="GitHub"
             >
-              GH
+              <SiGithub className="h-5 w-5" aria-hidden="true" />
             </a>
             <a
               href={profile.links.linkedin}
@@ -29,14 +31,23 @@ export function Footer() {
               className="rounded-lg p-2 text-slate-400 hover:text-accent transition-colors"
               aria-label="LinkedIn"
             >
-              IN
+              <FaLinkedinIn className="h-5 w-5" aria-hidden="true" />
+            </a>
+            <a
+              href={profile.links.fiverr}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg p-2 text-slate-400 hover:text-accent transition-colors"
+              aria-label="Fiverr"
+            >
+              <SiFiverr className="h-5 w-5" aria-hidden="true" />
             </a>
             <a
               href={`mailto:${profile.email}`}
               className="rounded-lg p-2 text-slate-400 hover:text-accent transition-colors"
               aria-label="Email"
             >
-              <Mail className="h-5 w-5" />
+              <Mail className="h-5 w-5" aria-hidden="true" />
             </a>
           </div>
 

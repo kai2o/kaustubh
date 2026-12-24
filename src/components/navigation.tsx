@@ -4,8 +4,10 @@ import React from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { Menu, Moon, SunMedium } from "lucide-react";
+import { SiFiverr } from "react-icons/si";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { profile } from "@/data/profile";
 
 const links = [
   { href: "#about", label: "About" },
@@ -30,7 +32,7 @@ export function Navigation() {
     <nav
       className="fixed top-0 left-0 right-0 z-50 border-b border-slate-200/60 dark:border-slate-700/60 bg-background/80 dark:bg-slate-950/80 backdrop-blur"
     >
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="#"
           className="flex items-center gap-2 text-xl font-bold tracking-tight"
@@ -50,11 +52,12 @@ export function Navigation() {
           ))}
           <ThemeToggle className="h-9 w-9" />
           <Link
-            href="https://www.fiverr.com/s/K3kAx1E"
+            href={profile.links.fiverr}
             target="_blank"
             rel="noopener noreferrer"
-            className="h-9 px-4 py-2 rounded-lg border border-slate-200/60 dark:border-slate-700/60 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-accent hover:text-accent-foreground hover:border-accent transition-colors"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200/60 px-4 text-sm font-medium text-slate-600 transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground dark:border-slate-700/60 dark:text-slate-300"
           >
+            <SiFiverr className="h-4 w-4" aria-hidden="true" />
             Fiverr
           </Link>
         </div>
@@ -99,11 +102,12 @@ export function Navigation() {
               {mounted && resolvedTheme === "dark" ? "Light mode" : "Dark mode"}
             </button>
             <Link
-              href="https://www.fiverr.com/s/K3kAx1E"
+              href={profile.links.fiverr}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-accent hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
             >
+              <SiFiverr className="h-4 w-4" aria-hidden="true" />
               Fiverr
             </Link>
           </div>

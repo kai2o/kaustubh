@@ -7,7 +7,10 @@ import { profile } from "@/data/profile";
 
 export function Projects() {
   return (
-    <section id="projects" className="relative flex min-h-[90vh] items-center py-20 sm:py-24">
+    <section
+      id="projects"
+      className="relative flex min-h-[calc(100svh-var(--navbar-height))] items-center py-20 sm:py-24"
+    >
       <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

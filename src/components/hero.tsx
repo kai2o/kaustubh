@@ -5,6 +5,8 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Zap } from "lucide-react";
+import { SiFiverr } from "react-icons/si";
+import { profile } from "@/data/profile";
 
 const HeroScene = dynamic(() => import("@/components/three/hero-scene"), {
   ssr: false,
@@ -26,7 +28,7 @@ export function Hero() {
     <section
       ref={ref}
       id="hero"
-      className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-16"
+      className="relative flex min-h-svh items-center overflow-hidden pb-16 pt-[calc(var(--navbar-height)+1.5rem)]"
     >
       <motion.div
         style={{ y: glowY }}
@@ -71,11 +73,12 @@ export function Hero() {
             className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start"
           >
             <Link
-              href="https://www.fiverr.com/s/K3kAx1E"
+              href={profile.links.fiverr}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-medium text-accent-foreground shadow-lg shadow-accent/20 transition-all hover:shadow-accent/30"
             >
+              <SiFiverr className="h-4 w-4" aria-hidden="true" />
               Hire me on Fiverr
             </Link>
             <Link
