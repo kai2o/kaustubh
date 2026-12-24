@@ -5,26 +5,21 @@ import { Skills } from "@/components/skills";
 import { Projects } from "@/components/projects";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
-import { Section } from "@/components/ui/container";
+import { Chatbot } from "@/components/chatbot";
 
 export default function Home() {
   return (
-    <main className="flex-1">
-      <Navigation />
-      <Hero />
-      <Section padding="lg">
+    <>
+      <main className="flex-1">
+        <Navigation />
+        <Hero />
         <About />
-      </Section>
-      <Section padding="lg">
         <Skills />
-      </Section>
-      <Section padding="lg">
         <Projects />
-      </Section>
-      <Section padding="lg">
         <Contact />
-      </Section>
-      <Footer />
-    </main>
+        <Footer />
+      </main>
+      <Chatbot />
+    </>
   );
 }
