@@ -7,8 +7,8 @@ import { Mail, GraduationCap, MapPin } from "lucide-react";
 export function About() {
   return (
     <section id="about" className="relative">
-      <div className="mx-auto max-w-[72ch] px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
+      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -22,7 +22,7 @@ export function About() {
                 About me
               </h2>
             </div>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-lg">
+            <p className="max-w-2xl text-slate-600 dark:text-slate-400 leading-relaxed text-lg">
               I’m a full-stack developer with 3 years of experience building
               production systems — from Laravel backends with Redis queues and
               Postgres advisory locks, to Angular frontends with Three.js
@@ -67,7 +67,7 @@ export function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
           >
-            <div className="relative mx-auto aspect-[3/4] w-full max-w-sm lg:max-w-none overflow-hidden rounded-xl border border-slate-200/60 dark:border-slate-700/60 bg-slate-100 dark:bg-slate-900">
+            <div className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-xl border border-slate-200/60 dark:border-slate-700/60 bg-slate-100 dark:bg-slate-900">
               <Image
                 src="/photo.jpg"
                 alt="Kaustubh Borkar"

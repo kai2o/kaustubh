@@ -34,7 +34,7 @@ const contactItems = [
 export function Contact() {
   return (
     <section id="contact" className="relative">
-      <div className="mx-auto max-w-[72ch] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -43,12 +43,12 @@ export function Contact() {
           className="text-center mb-16"
         >
           <div className="flex items-center justify-center gap-2">
-            <span className="h-1 w-8 bg-accent rounded-full mx-auto" />
+            <span className="h-1 w-8 bg-accent rounded-full" />
             <h2 className="text-3xl font-bold tracking-tight text-foreground">
               Get in touch
             </h2>
           </div>
-          <p className="mt-4 text-slate-600 dark:text-slate-400">
+          <p className="mx-auto mt-4 max-w-xl text-slate-600 dark:text-slate-400">
             Open to freelance work on Fiverr and direct inquiries.
           </p>
         </motion.div>
@@ -58,7 +58,7 @@ export function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
         >
           {contactItems.map((item, idx) => (
             <motion.div
@@ -67,14 +67,14 @@ export function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="rounded-xl border border-slate-200/60 dark:border-slate-700/60 bg-background p-6 hover:shadow-sm transition-all"
+              className="min-w-0 rounded-xl border border-slate-200/60 dark:border-slate-700/60 bg-background p-6 hover:shadow-sm transition-all"
             >
               {item.icon ? (
-                <div className="rounded-lg p-2.5 bg-accent/5 text-accent" aria-hidden="true">
+                <div className="rounded-lg p-2.5 bg-accent/10 text-accent w-fit" aria-hidden="true">
                   <item.icon className="h-5 w-5" />
                 </div>
               ) : (
-                <div className="rounded-lg p-2.5 bg-accent/5 text-accent flex items-center justify-center font-bold text-sm" aria-hidden="true">
+                <div className="rounded-lg p-2.5 bg-accent/10 text-accent w-fit font-bold text-sm" aria-hidden="true">
                   {item.label.charAt(0)}
                 </div>
               )}
@@ -85,7 +85,7 @@ export function Contact() {
                 href={item.href}
                 target={item.label === "Fiverr" ? "_blank" : undefined}
                 rel={item.label === "Fiverr" ? "noopener noreferrer" : undefined}
-                className="mt-1 block text-sm text-accent hover:underline transition-colors"
+                className="mt-1 block text-sm text-accent hover:underline transition-colors break-words"
               >
                 {item.value}
               </a>

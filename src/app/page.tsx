@@ -5,7 +5,7 @@ import { Skills } from "@/components/skills";
 import { Projects } from "@/components/projects";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
-import { Section, Container } from "@/components/ui/container";
+import { Section } from "@/components/ui/container";
 
 export default function Home() {
   return (
@@ -13,24 +13,16 @@ export default function Home() {
       <Navigation />
       <Hero />
       <Section padding="lg">
-        <Container>
-          <About />
-        </Container>
+        <About />
       </Section>
       <Section padding="lg">
-        <Container>
-          <Skills />
-        </Container>
+        <Skills />
       </Section>
       <Section padding="lg">
-        <Container>
-          <Projects />
-        </Container>
+        <Projects />
       </Section>
       <Section padding="lg">
-        <Container>
-          <Contact />
-        </Container>
+        <Contact />
       </Section>
       <Footer />
     </main>

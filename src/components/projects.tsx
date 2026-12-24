@@ -8,23 +8,26 @@ import { profile } from "@/data/profile";
 export function Projects() {
   return (
     <section id="projects" className="relative">
-      <div className="mx-auto max-w-[72ch] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-12"
+          className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-12"
         >
-          <motion.h2
+          <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-3xl font-bold tracking-tight text-foreground"
+            className="flex items-center gap-2"
           >
-            Featured projects
-          </motion.h2>
+            <span className="h-1 w-8 bg-accent rounded-full" />
+            <h2 className="text-3xl font-bold tracking-tight text-foreground">
+              Featured projects
+            </h2>
+          </motion.div>
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -36,7 +39,7 @@ export function Projects() {
               href={profile.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg border border-slate-200/60 dark:border-slate-700/60 px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-accent hover:text-accent-foreground hover:border-accent transition-colors"
+              className="inline-flex items-center rounded-lg border border-slate-200/60 dark:border-slate-700/60 px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-accent hover:text-accent-foreground hover:border-accent transition-colors"
             >
               <ExternalLink className="h-3 w-3 mr-1" /> GitHub
             </Link>

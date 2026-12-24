@@ -16,15 +16,21 @@ const links = [
 
 export function Navigation() {
   const [isOpen, setIsOpen] = React.useState(false);
-  const { setTheme, theme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
+  const { setTheme, resolvedTheme } = useTheme();
 
-  const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const toggleTheme = () =>
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
 
   return (
     <nav
       className="fixed top-0 left-0 right-0 z-50 border-b border-slate-200/60 dark:border-slate-700/60 bg-background/80 dark:bg-slate-950/80 backdrop-blur"
     >
-      <div className="flex items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link
           href="#"
           className="flex items-center gap-2 text-xl font-bold tracking-tight"
@@ -85,8 +91,12 @@ export function Navigation() {
               onClick={toggleTheme}
               className="flex items-center gap-3 px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-accent hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
             >
-              {theme === "dark" ? <SunMedium className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-              {theme === "dark" ? "Light mode" : "Dark mode"}
+              {mounted && resolvedTheme === "dark" ? (
+                <SunMedium className="h-4 w-4" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
+              {mounted && resolvedTheme === "dark" ? "Light mode" : "Dark mode"}
             </button>
             <Link
               href="https://www.fiverr.com/s/K3kAx1E"

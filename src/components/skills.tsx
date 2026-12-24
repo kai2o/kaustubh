@@ -6,7 +6,7 @@ import { profile } from "@/data/profile";
 export function Skills() {
   return (
     <section id="skills" className="relative bg-slate-50 dark:bg-slate-950/50">
-      <div className="mx-auto max-w-[72ch] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -15,7 +15,7 @@ export function Skills() {
           className="text-center mb-16"
         >
           <div className="flex items-center justify-center gap-2">
-            <span className="h-1 w-8 bg-accent rounded-full mx-auto" />
+            <span className="h-1 w-8 bg-accent rounded-full" />
             <h2 className="text-3xl font-bold tracking-tight text-foreground">
               Skills
             </h2>

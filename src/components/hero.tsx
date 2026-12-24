@@ -25,7 +25,7 @@ export function Hero() {
         }}
       />
 
-      <div className="mx-auto max-w-[72ch] px-4 sm:px-6 lg:px-8 text-center">
+      <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

@@ -6,7 +6,7 @@ import { profile } from "@/data/profile";
 export function Footer() {
   return (
     <footer className="border-t border-slate-200/60 dark:border-slate-700/60 bg-background">
-      <div className="mx-auto max-w-[72ch] px-4 sm:px-6 lg:px-8 py-12">
+      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-2 text-sm font-bold tracking-tight text-foreground">
             <span className="text-accent">K</span>austubh
