@@ -1,0 +1,50 @@
+"use client";
+
+import { Mail } from "lucide-react";
+import { profile } from "@/data/profile";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-slate-200/60 dark:border-slate-700/60 bg-background">
+      <div className="mx-auto max-w-[72ch] px-4 sm:px-6 lg:px-8 py-12">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex items-center gap-2 text-sm font-bold tracking-tight text-foreground">
+            <span className="text-accent">K</span>austubh
+          </div>
+
+          <div className="flex items-center gap-4">
+            <a
+              href={profile.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg p-2 text-slate-400 hover:text-accent transition-colors"
+              aria-label="GitHub"
+            >
+              GH
+            </a>
+            <a
+              href={profile.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg p-2 text-slate-400 hover:text-accent transition-colors"
+              aria-label="LinkedIn"
+            >
+              IN
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              className="rounded-lg p-2 text-slate-400 hover:text-accent transition-colors"
+              aria-label="Email"
+            >
+              <Mail className="h-5 w-5" />
+            </a>
+          </div>
+
+          <p className="text-xs text-slate-500 dark:text-slate-500">
+            Built with Next.js, TypeScript, Tailwind CSS, Framer Motion
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
