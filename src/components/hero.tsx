@@ -1,17 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Zap } from "lucide-react";
 import { SiFiverr } from "react-icons/si";
 import { profile } from "@/data/profile";
-
-const HeroScene = dynamic(() => import("@/components/three/hero-scene"), {
-  ssr: false,
-  loading: () => <div className="h-full w-full" aria-hidden="true" />,
-});
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -21,7 +15,6 @@ export function Hero() {
   });
 
   const glowY = useTransform(scrollYProgress, [0, 1], [0, 220]);
-  const sceneY = useTransform(scrollYProgress, [0, 1], [0, 110]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, -70]);
 
   return (
@@ -90,19 +83,7 @@ export function Hero() {
           </motion.div>
         </motion.div>
 
-        <motion.div
-          style={{ y: sceneY }}
-          className="h-[300px] w-full sm:h-[360px] lg:h-[460px]"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, ease: "easeOut", delay: 0.15 }}
-            className="h-full w-full"
-          >
-            <HeroScene />
-          </motion.div>
-        </motion.div>
+        <div className="hidden lg:block" aria-hidden="true" />
       </div>
 
       <motion.div

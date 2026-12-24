@@ -6,11 +6,13 @@ import { Projects } from "@/components/projects";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 import { Chatbot } from "@/components/chatbot";
+import { BackgroundScene } from "@/components/background-scene";
 
 export default function Home() {
   return (
     <>
-      <main className="flex-1">
+      <BackgroundScene />
+      <main className="relative z-10 flex-1">
         <Navigation />
         <Hero />
         <About />

@@ -7,7 +7,7 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="relative flex min-h-[calc(100svh-var(--navbar-height))] items-center border-y border-slate-200/50 bg-slate-50 py-20 dark:border-slate-800/50 dark:bg-slate-950/50 sm:py-24"
+      className="relative flex min-h-[calc(100svh-var(--navbar-height))] items-center border-y border-slate-200/50 bg-slate-50/30 py-20 dark:border-slate-800/50 dark:bg-slate-950/20 sm:py-24"
     >
       <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
         <motion.div
