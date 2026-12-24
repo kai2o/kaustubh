@@ -8,9 +8,14 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   :root {
     --background: #ffffff;
     --foreground: #0f172a;
+    --navbar-height: 5rem;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -24,6 +29,10 @@
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+  }
+
+  section[id] {
+    scroll-margin-top: calc(var(--navbar-height) + 1rem);
   }
 }
 

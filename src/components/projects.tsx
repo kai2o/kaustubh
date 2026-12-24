@@ -9,20 +9,27 @@ export function Projects() {
   return (
     <section id="projects" className="relative">
       <div className="mx-auto max-w-[72ch] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-12"
+        >
           <motion.h2
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
             className="text-3xl font-bold tracking-tight text-foreground"
           >
             Featured projects
           </motion.h2>
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
             className="flex gap-2"
           >
             <Link
@@ -34,17 +41,23 @@ export function Projects() {
               <ExternalLink className="h-3 w-3 mr-1" /> GitHub
             </Link>
           </motion.div>
-        </div>
+        </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-6">
-          {profile.projects.map((project) => (
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="grid sm:grid-cols-2 lg:grid-cols-2 gap-6"
+        >
+          {profile.projects.map((project, idx) => (
             <motion.div
               key={project.name}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              whileHover={{ y: -6 }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              whileHover={{ y: -8 }}
               className="rounded-xl border border-slate-200/60 dark:border-slate-700/60 bg-background p-6 hover:shadow-sm transition-all"
             >
               <div className="flex items-start justify-between mb-3">
@@ -76,7 +89,7 @@ export function Projects() {
               </div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
