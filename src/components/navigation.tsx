@@ -37,6 +37,7 @@ export function Navigation() {
           href="#"
           className="flex items-center gap-2 text-xl font-bold tracking-tight"
         >
+          <img src="/logo-48.png" alt="K" className="h-8 w-8 object-contain" />
           <span className="text-accent">K</span>austubh
         </Link>
 

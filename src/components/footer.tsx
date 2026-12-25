@@ -11,6 +11,7 @@ export function Footer() {
       <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-2 text-sm font-bold tracking-tight text-foreground">
+            <img src="/logo-48.png" alt="K" className="h-5 w-5 rounded-md object-contain" />
             <span className="text-accent">K</span>austubh
           </div>
 
